@@ -56,7 +56,7 @@ def pixels(path):
     return np.round(flat.reshape(high, wide, 4)[::-1] * 255).astype(int)
 
 
-def model(name="Toy"):
+def model(name="Toy", turned=False):
     """A small character: 3 bones and a ball for a head, saved as a model."""
     bpy.ops.wm.read_homefile(use_empty=True)
     picture("toy_skin.png", (255, 0, 0, 255))
@@ -89,6 +89,9 @@ def model(name="Toy"):
     for part in (ball, hair):
         part.modifiers.new("Rig", "ARMATURE").object = rig
         part.parent = rig
+    if turned:
+        rig.pose.bones["Head"].rotation_mode = "XYZ"
+        rig.pose.bones["Head"].rotation_euler = (0.5, 0, 0)
     path = os.path.join(WORK, "toy.fbx")
     bpy.ops.export_scene.fbx(filepath=path, add_leaf_bones=False, bake_anim=False, path_mode="STRIP", mesh_smooth_type="FACE")
     return path
@@ -170,6 +173,15 @@ class CharacterTests(ComicCase):
         last = bpy.data.objects["toy_Head"].modifiers[-1]
         self.assertEqual((last.type, last.levels, last.render_levels), ("SUBSURF", 1, 1))
         self.assertEqual([x.type for x in bpy.data.objects["toy_Whisker"].modifiers], ["ARMATURE"], "a part with flat faces stays as it is")
+
+    def test_a_called_character_stands_as_it_was_built(self):
+        """A model may have the pose of an old panel in it. A new panel starts from the bare shape."""
+        bpy.ops.wm.read_homefile(use_empty=True)
+        self.toy = model(turned=True)
+        self.start()
+        self.call()
+        for bone in bpy.data.objects["Toy"].pose.bones:
+            self.assertLess(max(abs(bone.matrix_basis[i][j] - (i == j)) for i in range(4) for j in range(4)), 1e-5, bone.name)
 
     def test_no_lines_marks_the_faces(self):
         self.start()

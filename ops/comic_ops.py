@@ -213,6 +213,9 @@ def comic_call(name, model, pictures, no_lines=None):
         raise ops.Fault("B012", thing=os.path.basename(model), saw="no bones", want="a model with bones")
     rig = rigs[0]
     rig.name = name
+    rig.animation_data_clear()
+    for bone in rig.pose.bones:  # a model may have the pose of an old panel in it
+        bone.matrix_basis = Matrix()
     bpy.context.view_layer.update()
     rig[START] = [x for row in rig.matrix_world.to_3x3().normalized() for x in row]
     skins = {slot.material for thing in new if thing.type == "MESH" for slot in thing.material_slots if slot.material}

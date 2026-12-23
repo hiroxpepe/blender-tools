@@ -23,8 +23,8 @@ where a file may be made) is `webio_ops.py` of `opinio`.
 
 The end to get to is a finished comic from the rough drawing of the
 owner. These operations are the second half of that way: from numbers to
-the picture. The first half, from the rough to the numbers, is not made
-yet.
+the picture. The first half, from the rough to the numbers, has its
+spec in [rough_to_panel.md](rough_to_panel.md), and is not made yet.
 
 The real comics of the owner are never opened and never written to.
 A copy of what is needed is used.
