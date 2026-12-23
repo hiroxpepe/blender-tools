@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "ops": {
+    "clip.list": {
+      "says": "The size and the layers of a file of CLIP STUDIO PAINT, from the back to the front.",
+      "changes": false,
+      "input": {
+        "path": { "type": "text", "needed": true }
+      }
+    },
+    "clip.take": {
+      "says": "Takes layers out of a file of CLIP STUDIO PAINT as pictures, into a new folder.",
+      "changes": false,
+      "input": {
+        "path": { "type": "text", "needed": true },
+        "layers": { "type": "list", "needed": true },
+        "out": { "type": "text", "needed": true }
+      }
+    }
+  }
+}

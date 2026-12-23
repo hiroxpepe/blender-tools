@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "ops": {
+    "comic.start": {
+      "says": "An empty scene with the camera and the look of the comic.",
+      "changes": false,
+      "input": {
+        "size": { "type": "list", "needed": false, "length": 2 },
+        "camera": { "type": "table", "needed": true }
+      }
+    },
+    "comic.call": {
+      "says": "Reads the model of a character, and gives it the flat look.",
+      "changes": true,
+      "input": {
+        "name": { "type": "text", "needed": true },
+        "model": { "type": "text", "needed": true },
+        "pictures": { "type": "list", "needed": true },
+        "no_lines": { "type": "list", "needed": false }
+      }
+    },
+    "comic.pose": {
+      "says": "Puts a pose file on a character, then the turns [heading, pitch, bank] of single bones in degrees.",
+      "changes": true,
+      "input": {
+        "name": { "type": "text", "needed": true },
+        "path": { "type": "text", "needed": false },
+        "turns": { "type": "table", "needed": false }
+      }
+    },
+    "comic.place": {
+      "says": "Puts a character in its place, by spot and turn, or by its head in the picture.",
+      "changes": true,
+      "input": {
+        "name": { "type": "text", "needed": true },
+        "spot": { "type": "list", "needed": false, "length": 3 },
+        "turn": { "type": "list", "needed": false, "length": 3 },
+        "head": { "type": "table", "needed": false }
+      }
+    },
+    "comic.draw": {
+      "says": "Draws the characters with their lines on a clear ground.",
+      "changes": false,
+      "input": {
+        "path": { "type": "text", "needed": true }
+      }
+    },
+    "comic.join": {
+      "says": "Puts the layers one over the other, and makes the picture.",
+      "changes": false,
+      "input": {
+        "path": { "type": "text", "needed": true },
+        "size": { "type": "list", "needed": true, "length": 2 },
+        "layers": { "type": "list", "needed": true },
+        "drawing": { "type": "text", "needed": false },
+        "small": { "type": "list", "needed": false, "length": 2 }
+      }
+    },
+    "comic.panel": {
+      "says": "Makes a whole panel from one file of numbers, in a new folder.",
+      "changes": false,
+      "input": {
+        "panel": { "type": "table", "needed": true },
+        "out": { "type": "text", "needed": true }
+      }
+    }
+  }
+}
